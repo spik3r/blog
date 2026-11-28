@@ -52,3 +52,6 @@ theme: minima
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Keep historical post dates and permalinks independent of the build host.
+timezone: UTC

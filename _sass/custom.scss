@@ -9,3 +9,18 @@
 .footer-col-wrapper .footer-col:last-child {
   flex: 2;
 }
+
+.site-portfolio {
+  clear: both;
+  padding-bottom: 0.6rem;
+}
+
+.site-portfolio a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.site-portfolio a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

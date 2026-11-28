@@ -16,6 +16,8 @@ git archive "$checked" | tar -x -C "$work/source"
   cd "$work/source"
   BUNDLE_FROZEN=true JEKYLL_ENV=production bundle _2.6.3_ exec jekyll build --destination "$work/site" >&2
 )
-args=()
-if (( $# == 3 )); then args+=("$3"); fi
-python3 "$work/source/.foundry/check_archive.py" "$work/site" --baseline "$base" --candidate "$checked" "${args[@]}"
+if (( $# == 3 )); then
+  python3 "$work/source/.foundry/check_archive.py" "$work/site" --baseline "$base" --candidate "$checked" --negative-control
+else
+  python3 "$work/source/.foundry/check_archive.py" "$work/site" --baseline "$base" --candidate "$checked"
+fi

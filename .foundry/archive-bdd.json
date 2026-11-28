@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "id": "archive_link",
+      "title": "Browse the dated post archive",
+      "given": "The generated blog is mounted at /blog/ with its existing articles.",
+      "when": "A reader opens the Posts section and finds Wanna Build Something, But What?",
+      "then": "The post link points to its existing /blog/ URL, with a machine-readable publication date. The canonical index points to the live GitHub Pages address.",
+      "path": "/blog/dev/thoughts/2025/06/24/wanna-build-something-but-what.html",
+      "heading": "Wanna Build Something, But What?",
+      "date": "2025-06-24"
+    },
+    {
+      "id": "article_reachable",
+      "title": "Open the existing article",
+      "given": "The article has already been published at its mounted address.",
+      "when": "A reader requests its original URL, independently of the archive page.",
+      "then": "The response succeeds and the requested article's heading is displayed. Its canonical also names that live URL.",
+      "path": "/blog/dev/thoughts/2025/06/24/wanna-build-something-but-what.html",
+      "heading": "Wanna Build Something, But What?"
+    },
+    {
+      "id": "feed_discovery",
+      "title": "Subscribe to the existing Atom feed",
+      "given": "The blog exposes its existing feed under the same /blog/ mount.",
+      "when": "A feed reader discovers the alternate feed and requests /blog/feed.xml.",
+      "then": "The advertised path is /blog/feed.xml, and the valid Atom feed still carries the same article URL. Feed links use the live GitHub Pages host.",
+      "path": "/blog/feed.xml",
+      "article_path": "/blog/dev/thoughts/2025/06/24/wanna-build-something-but-what.html"
+    }
+  ],
+  "origin": "https://spik3r.github.io",
+  "index": "/blog/"
+}

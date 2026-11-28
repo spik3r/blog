@@ -1,0 +1,3 @@
+# The archive owns its presentation; post titles, dates and routes come from
+# Jekyll's site.posts, not from a second inventory.
+heading: Posts

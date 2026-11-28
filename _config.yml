@@ -23,7 +23,7 @@ title: Kai's Blog
 description: >- # this means to ignore newlines until "baseurl:"
   This blog might cover topics such as programming, trading, philosophy and whatever else... Oh nice, a new keyboard shortcut! Uh what was I talking about? Eh, doesn’t matter... enjoy the blog 😄
 baseurl: "/blog" # the subpath of your site, e.g. /blog
-url: "https://www.kaitait.com" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://spik3r.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: spik3r
 github_username:  spik3r
 

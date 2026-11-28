@@ -14,7 +14,7 @@ mkdir "$work/source"
 git archive "$checked" | tar -x -C "$work/source"
 (
   cd "$work/source"
-  BUNDLE_FROZEN=true JEKYLL_ENV=production bundle _2.6.3_ exec jekyll build --destination "$work/site" >&2
+  BUNDLE_FROZEN=true JEKYLL_ENV=production bundle _2.6.3_ exec jekyll build --config _config.yml,.foundry/pages-mounted.yml --destination "$work/site" >&2
 )
 if (( $# == 3 )); then
   python3 "$work/source/.foundry/check_archive.py" "$work/site" --baseline "$base" --candidate "$checked" --negative-control

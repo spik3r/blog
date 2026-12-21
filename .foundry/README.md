@@ -18,15 +18,26 @@ baseline=fd83f4c73f075c83cb72c0989130cd3cc6bb9d95
 .foundry/review-archive.sh "$baseline" HEAD --negative-control > /tmp/blog-negative.json
 ```
 
-The second command intentionally fails after changing the archive response,
-not its model, by stripping `/blog` from one post link. The article endpoint
-and feed remain reachable independently. The checks serve a disposable build
-from the exact candidate commit and normal Gemfile.lock. The explicit
-mounted overlay is only a local reproducibility input, not whatever Pages
-currently reports. There are no live writes. The fixed BDD expectations are independently authored against
-the current public URLs; the runtime never generates them from the model.
+Run the custom root using the existing preview overlay:
 
-Render either JSON with the Foundry `foundryreview` CLI from
+```sh
+.foundry/review-archive.sh "$baseline" HEAD --custom-root > /tmp/blog-root.json
+.foundry/review-archive.sh "$baseline" HEAD --custom-root --negative-control > /tmp/blog-root-negative.json
+```
+
+Both profiles build and serve the exact candidate commit with the pinned
+Gemfile.lock. Both check the generated archive link and follow it to the dated
+article, verify the index and article canonical URLs, discover the Atom feed
+and article entry, and load CSS advertised by both pages. They also check the
+portfolio backlink without contacting that external site.
+
+The two negative controls intentionally fail the archive case by removing
+`/blog` from one link in the mounted build or adding it in the root preview.
+They mutate the served response, not the candidate or expectation fixture.
+The direct article, feed and CSS cases should still pass. The fixed BDD
+expectations are independent of the Jekyll build and its config overlays.
+
+Render any evidence JSON with the Foundry `foundryreview` CLI from
 `modeling/lifecycle`. A matching case does not approve a release or verify a
 new hostname. DNS and Pages settings are outside the trial.
 
